@@ -34,7 +34,7 @@ A coin is locked to an owner's `pubKeyHash`. Pick one of four spend scenarios â€
 - P2PKH (`OP_DUP OP_HASH160 <hash> OP_EQUALVERIFY OP_CHECKSIG`) secured the majority of historical Bitcoin transactions and is still widely seen on-chain.
 - secp256k1 ECDSA with DER-encoded signatures and a SIGHASH byte is the exact signature format that appears inside real Bitcoin `scriptSig`/witness data.
 - The same stack machine scales to richer conditions: multisig (`OP_CHECKMULTISIG`), timelocks (`OP_CHECKLOCKTIMEVERIFY` / `OP_CHECKSEQUENCEVERIFY`), and Lightning Network HTLCs.
-- Taproot (P2TR) replaces this pattern for new outputs with Schnorr signatures and key aggregation, improving privacy and efficiency for the common cooperative case.
+- A Taproot (P2TR) key-path spend uses a Schnorr signature and keeps any committed scripts private. A script-path spend reveals the executed script leaf and its control block, which proves that the leaf belongs to the committed tree. See [BIP 341, Script validation rules](https://bips.dev/341/#script-validation-rules).
 
 ## How to Run Locally
 

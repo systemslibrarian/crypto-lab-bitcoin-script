@@ -615,6 +615,40 @@ test.describe('HASH160 pipeline', () => {
 // ===========================================================================
 
 test.describe('sighash inspector', () => {
+  test('keyboard navigation retains focus and keeps the current transaction inspector open', async ({ page }) => {
+    await boot(page);
+    const valid = scenarioBtn(page, 'Valid spend');
+    await valid.press('Enter');
+    await expect(valid).toBeFocused();
+
+    const advanced = page.locator('details.advanced');
+    await advanced.locator('summary').press('Enter');
+    const apply = advanced.getByRole('button', { name: 'Apply', exact: true });
+    await page.locator('#adv-val').fill('12345');
+    await apply.press('Enter');
+    await expect(apply).toBeFocused();
+    await expect(page.locator('#adv-val')).toHaveValue('12345');
+
+    const inspector = page.locator('details.inspector').first();
+    await inspector.locator('summary').press('Enter');
+    await expect(inspector).toHaveJSProperty('open', true);
+    const before = await hexFields(inspector);
+    await page.getByRole('button', { name: 'Step ▶', exact: true }).press('Enter');
+    await expect(inspector).toHaveJSProperty('open', true);
+    expect(await hexFields(inspector)).toEqual(before);
+
+    const token = page.locator('.token').last();
+    await token.press('Enter');
+    await expect(token).toBeFocused();
+    await expect(inspector).toHaveJSProperty('open', true);
+    await expect(page.locator('.verdict-head')).toContainText('ACCEPTED');
+
+    const matrix = page.locator('.matrix-jump').filter({ hasText: 'Valid spend' });
+    await matrix.press('Enter');
+    await expect(matrix).toBeFocused();
+    await expect(page.locator('.verdict-head')).toHaveCount(0);
+  });
+
   test('the preimage is the fields concatenated and the sighash is its double SHA-256', async ({ page }) => {
     await boot(page);
     await openInspectors(page);

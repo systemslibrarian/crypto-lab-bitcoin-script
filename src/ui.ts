@@ -154,7 +154,7 @@ function patternsSection(): HTMLElement {
     h('div', { class: 'playground-grid' },
       patternCard('P2PK — Pay to Public Key', scriptToString(p2pkScriptPubKey(owner.pub)).replace(/<pubKey>/, `<pubKey ${shortHex(bytesToHex(owner.pub), 8, 6)}>`), '<sig>', 'The earliest pattern: lock directly to a public key, unlock with one signature. Simple, but the full key sits in the output and is larger on-chain.'),
       patternCard('P2PKH — Pay to Public Key Hash', 'OP_DUP OP_HASH160 <pubKeyHash> OP_EQUALVERIFY OP_CHECKSIG', '<sig> <pubKey>', 'Historically the most common pattern, and the one this lab executes. The output commits only to a 20-byte hash; the key is revealed only when spending.'),
-      patternCard('P2TR — Pay to Taproot (modern)', 'OP_1 <32-byte tweaked key>', '<schnorr sig>   (key path)', 'Taproot uses Schnorr signatures and a tweaked key. A simple spend looks like any other Taproot spend, improving privacy; complex conditions hide in a Merkle tree.'),
+      patternCard('P2TR — Pay to Taproot (modern)', 'OP_1 <32-byte tweaked key>', '<schnorr sig>   (key path)', 'A key-path spend uses a Schnorr signature and reveals no committed scripts. A script-path spend reveals the executed script leaf and its control block, which proves the leaf belongs to the committed tree. The other script leaves stay hidden.'),
     ),
     note('What this lab is not: it does not implement Taproot/Schnorr key tweaks, multisig (OP_CHECKMULTISIG), timelocks, or a full node’s consensus rules. It focuses on the single-signature P2PKH path end to end.'),
   );
@@ -227,12 +227,16 @@ function interactive(): HTMLElement {
     cursor = 0;
     stopAuto();
   }
-  function rebuildKeys(): void {
+  function rebuildKeys(action: string): void {
+    const panelWasOpen = keyPanel.querySelector('details')?.open ?? false;
+    const restore = keyPanel.querySelector(`[data-key-action="${action}"]`) === document.activeElement;
     owner = makeKeyPair(customPriv ?? undefined);
     attacker = makeKeyPair();
     scenarios = build();
     recompute();
-    renderAll();
+    renderKeyPanel(panelWasOpen);
+    renderScenario();
+    if (restore) keyPanel.querySelector<HTMLButtonElement>(`[data-key-action="${action}"]`)?.focus({ preventScroll: true });
   }
 
   // --- elements ---
@@ -261,21 +265,21 @@ function interactive(): HTMLElement {
   );
 
   // --- key panel + advanced drawer ---
-  function renderKeyPanel(): void {
+  function renderKeyPanel(advancedOpen = false): void {
     const addr = p2pkhAddress(owner.pubKeyHash);
     keyPanel.replaceChildren(
-      h('div', { class: 'panel-head' }, h('strong', {}, 'Owner key pair'), h('button', { type: 'button', class: 'secondary regen-btn', onclick: () => { customPriv = null; customOutValue = null; rebuildKeys(); announce('Generated a fresh key pair'); } }, '⟳ New keys')),
+      h('div', { class: 'panel-head' }, h('strong', {}, 'Owner key pair'), h('button', { type: 'button', class: 'secondary regen-btn', 'data-key-action': 'generate', onclick: () => { customPriv = null; customOutValue = null; rebuildKeys('generate'); announce('Generated a fresh key pair'); } }, '⟳ New keys')),
       kv('private key', shortHex(bytesToHex(owner.priv), 12, 10), 'secret — held by the owner only'),
       kv('public key', shortHex(bytesToHex(owner.pub), 12, 10), '33-byte compressed point on secp256k1'),
       kv('pubKeyHash', bytesToHex(owner.pubKeyHash), 'HASH160(pubKey) — what the lock commits to'),
       kv('P2PKH address', addr, 'Base58Check(0x00 ‖ pubKeyHash) — the 1… address'),
-      advancedDrawer(),
+      advancedDrawer(advancedOpen),
       note('Keys are generated fresh in your browser and never stored or sent anywhere. Educational only.'),
     );
   }
 
-  function advancedDrawer(): HTMLElement {
-    const d = h('details', { class: 'advanced' });
+  function advancedDrawer(open: boolean): HTMLElement {
+    const d = h('details', { class: 'advanced', open });
     const privIn = h('input', { type: 'text', class: 'adv-input', id: 'adv-priv', placeholder: '64 hex chars (1 … n−1)', spellcheck: false }) as HTMLInputElement;
     const valIn = h('input', { type: 'text', class: 'adv-input', id: 'adv-val', placeholder: 'satoshis, e.g. 50000', spellcheck: false }) as HTMLInputElement;
     const err = h('p', { class: 'adv-err', role: 'alert' });
@@ -307,7 +311,7 @@ function interactive(): HTMLElement {
       }
       customPriv = priv;
       customOutValue = out;
-      rebuildKeys();
+      rebuildKeys('apply');
       announce('Applied custom inputs');
     };
 
@@ -320,21 +324,31 @@ function interactive(): HTMLElement {
       ),
       err,
       h('div', { class: 'adv-actions' },
-        h('button', { type: 'button', onclick: apply }, 'Apply'),
-        h('button', { type: 'button', class: 'secondary', onclick: () => { customPriv = null; customOutValue = null; rebuildKeys(); announce('Reset to the canonical scenarios'); } }, 'Reset to canonical'),
+        h('button', { type: 'button', 'data-key-action': 'apply', onclick: apply }, 'Apply'),
+        h('button', { type: 'button', class: 'secondary', 'data-key-action': 'reset', onclick: () => { customPriv = null; customOutValue = null; rebuildKeys('reset'); announce('Reset to the canonical scenarios'); } }, 'Reset to canonical'),
       ),
     );
     return d;
   }
 
   // --- scenario picker ---
+  function selectScenario(id: ScenarioId, controls: HTMLElement): void {
+    const button = controls.querySelector<HTMLButtonElement>(`[data-scenario="${id}"]`);
+    const restore = button === document.activeElement;
+    currentId = id;
+    recompute();
+    renderScenario();
+    if (restore) controls.querySelector<HTMLButtonElement>(`[data-scenario="${id}"]`)?.focus({ preventScroll: true });
+  }
+
   function scenarioButton(id: ScenarioId): HTMLButtonElement {
     const sc = scenarios[id];
     return h('button', {
       type: 'button',
       class: 'scenario-btn' + (id === currentId ? ' is-active' : '') + (sc.expectSuccess ? ' good' : ' bad') + (sc.group === 'edge' ? ' edge' : ''),
       'aria-pressed': id === currentId,
-      onclick: () => { currentId = id; recompute(); renderAll(); },
+      'data-scenario': id,
+      onclick: () => selectScenario(id, scenarioBtns),
     }, sc.title);
   }
   function renderScenarioButtons(): void {
@@ -475,6 +489,7 @@ function interactive(): HTMLElement {
 
   // --- token rail (click-to-jump) ---
   function renderTokenStrip(): void {
+    const focused = tokenStrip.querySelector<HTMLButtonElement>('button:focus')?.dataset.tokenIndex;
     const els = combinedElements();
     const boundary = current().scriptSig.length;
     const activeElIndex = cursor - 1;
@@ -488,10 +503,12 @@ function interactive(): HTMLElement {
         type: 'button',
         class: 'token' + (executed ? ' executed' : '') + (active ? ' active' : ''),
         'aria-label': `Jump to step ${target}: ${tokenOf(el)}`,
-        onclick: () => { stopAuto(); cursor = target; renderAll(); },
+        'data-token-index': i,
+        onclick: () => { stopAuto(); cursor = target; renderExecution(); },
       }, tokenOf(el)));
     });
     tokenStrip.replaceChildren(...children);
+    if (focused !== undefined) tokenStrip.querySelector<HTMLButtonElement>(`[data-token-index="${focused}"]`)?.focus({ preventScroll: true });
   }
 
   // --- stack column ---
@@ -569,7 +586,7 @@ function interactive(): HTMLElement {
     const body = ids.map((id) => {
       const sc = scenarios[id];
       return h('tr', { class: id === currentId ? 'matrix-active' : '' },
-        h('td', {}, h('button', { type: 'button', class: 'matrix-jump', onclick: () => { currentId = id; recompute(); renderAll(); } }, sc.title)),
+        h('td', {}, h('button', { type: 'button', class: 'matrix-jump', 'data-scenario': id, onclick: () => selectScenario(id, matrixWrap) }, sc.title)),
         h('td', {}, sc.keyMatches ? "owner's" : id === 'wrong-key' ? "attacker's" : "owner's"),
         h('td', {}, sc.sigSource),
         h('td', { class: 'mono' }, sc.keyMatches ? '✓' : '✗'),
@@ -590,27 +607,29 @@ function interactive(): HTMLElement {
     scrubber.max = String(steps.length);
     scrubber.value = String(cursor);
   }
-  function renderAll(): void {
-    renderKeyPanel();
+  function renderScenario(): void {
     renderScenarioButtons();
     renderScenarioBlurb();
     renderTxPanel();
     renderScriptPanel();
     renderInspectors();
+    renderMatrix();
+    renderExecution();
+  }
+  function renderExecution(): void {
     renderTokenStrip();
     renderStack();
     renderStepDesc();
     renderStepDiff();
     renderVerdict();
-    renderMatrix();
     syncControls();
   }
   function stepOnce(): void {
-    if (cursor < steps.length) { cursor++; renderAll(); }
+    if (cursor < steps.length) { cursor++; renderExecution(); }
     if (cursor >= steps.length) stopAuto();
   }
   function stepBack(): void {
-    if (cursor > 0) { cursor--; renderAll(); }
+    if (cursor > 0) { cursor--; renderExecution(); }
   }
   function stopAuto(): void {
     if (timer !== undefined) { clearInterval(timer); timer = undefined; autoBtn.textContent = 'Auto-run'; autoBtn.classList.add('secondary'); }
@@ -628,8 +647,8 @@ function interactive(): HTMLElement {
   backBtn.addEventListener('click', () => { stopAuto(); stepBack(); });
   stepBtn.addEventListener('click', () => { stopAuto(); stepOnce(); });
   autoBtn.addEventListener('click', toggleAuto);
-  resetBtn.addEventListener('click', () => { stopAuto(); cursor = 0; renderAll(); });
-  scrubber.addEventListener('input', () => { stopAuto(); cursor = Math.max(0, Math.min(steps.length, Number(scrubber.value))); renderAll(); });
+  resetBtn.addEventListener('click', () => { stopAuto(); cursor = 0; renderExecution(); });
+  scrubber.addEventListener('input', () => { stopAuto(); cursor = Math.max(0, Math.min(steps.length, Number(scrubber.value))); renderExecution(); });
   speedSel.addEventListener('change', () => { speed = Number(speedSel.value); if (timer !== undefined) { stopAuto(); startAuto(); } });
 
   // --- assemble ---
@@ -659,7 +678,8 @@ function interactive(): HTMLElement {
   const wrap = h('div', {});
   wrap.append(labSection, execSection);
   recompute();
-  renderAll();
+  renderKeyPanel();
+  renderScenario();
   return wrap;
 }
 
