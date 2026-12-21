@@ -1,0 +1,40 @@
+[
+  {
+    "label": "Deterministic ECDSA signing",
+    "citation": "T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013.",
+    "doi": "10.17487/RFC6979",
+    "catalogId": "CL21398",
+    "checkedUtc": "2026-12-21",
+    "note": "Reference for the deterministic nonce generation used by the signing library."
+  },
+  {
+    "label": "SHA-256",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "Defines the SHA-256 step in HASH160 and the double-SHA256 transaction digest."
+  },
+  {
+    "label": "Strict DER encoding",
+    "citation": "Pieter Wuille. Strict DER signatures. BIP 66, assigned 10 January 2015.",
+    "doi": null,
+    "officialSource": "https://bips.dev/66/",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "noDoiReason": "The official BIP header lists no DOI.",
+    "linkLabel": "Official BIP (no DOI listed)",
+    "note": "Encoding reference for the P2PKH signature wrapper."
+  },
+  {
+    "label": "Taproot comparison",
+    "citation": "Pieter Wuille, Jonas Nick, Anthony Towns. Taproot: SegWit version 1 spending rules. BIP 341, assigned 19 January 2020.",
+    "doi": null,
+    "officialSource": "https://bips.dev/341/",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "noDoiReason": "The official BIP header lists no DOI.",
+    "linkLabel": "Official BIP (no DOI listed)",
+    "note": "Reference for the existing disclosure comparison; the executable spend model remains legacy P2PKH."
+  }
+]

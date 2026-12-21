@@ -323,7 +323,8 @@ button.secondary {
 /* ---------- Grids ---------- */
 .playground-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* Allow cards to fit the available column below 280px. */
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 16px;
 }
 .reuse-grid {
@@ -429,3 +430,21 @@ pre {
     right: 14px;
   }
 }
+
+#further-reading,
+#further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1080px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; color: var(--ink-strong); }
+#further-reading ul { padding-left: 1.25rem; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--accent-3); }

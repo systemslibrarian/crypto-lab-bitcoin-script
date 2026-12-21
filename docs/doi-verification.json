@@ -1,0 +1,71 @@
+{
+  "checkedUtc": "2026-12-21",
+  "scope": "Bibliographic DOI and attribution checks for signing/hash references and official BIP headers. Cryptographic code, existing policy/consensus claims and rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL21398",
+      "catalogRowAtCheck": 46198,
+      "doi": "10.17487/RFC6979",
+      "crossrefDoi": "10.17487/rfc6979",
+      "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+      "authors": [
+        "T. Pornin"
+      ],
+      "year": 2013,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc6979",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6979"
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ],
+  "otherReferences": [
+    {
+      "identifier": "BIP 66",
+      "title": "Strict DER signatures",
+      "authors": [
+        "Pieter Wuille"
+      ],
+      "date": "2015-01-10",
+      "dateKind": "Assigned",
+      "doi": null,
+      "catalogId": null,
+      "catalogIdentityStatus": "unresolved",
+      "officialSource": "https://bips.dev/66/",
+      "noDoiReason": "The official BIP header lists no DOI.",
+      "editionNote": "Bibliographic header only; existing consensus and relay-policy boundaries are unchanged."
+    },
+    {
+      "identifier": "BIP 341",
+      "title": "Taproot: SegWit version 1 spending rules",
+      "authors": [
+        "Pieter Wuille",
+        "Jonas Nick",
+        "Anthony Towns"
+      ],
+      "date": "2020-01-19",
+      "dateKind": "Assigned",
+      "doi": null,
+      "catalogId": null,
+      "catalogIdentityStatus": "unresolved",
+      "officialSource": "https://bips.dev/341/",
+      "noDoiReason": "The official BIP header lists no DOI.",
+      "editionNote": "Source for the existing explanatory comparison; no Taproot implementation added."
+    }
+  ]
+}

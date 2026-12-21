@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "npm run reading:check && tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:browser": "npm run build && node tests/browser-smoke.mjs",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "reading:check": "node scripts/reading-sync.mjs check",
+    "reading:write": "node scripts/reading-sync.mjs write"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",

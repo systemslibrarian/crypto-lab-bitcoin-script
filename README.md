@@ -64,3 +64,16 @@ For browser verification, run `npx playwright install chromium`, then `npm run t
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Deterministic ECDSA signing.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). Reference for the deterministic nonce generation used by the signing library.
+- **SHA-256.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines the SHA-256 step in HASH160 and the double-SHA256 transaction digest.
+- **Strict DER encoding.** Pieter Wuille. Strict DER signatures. BIP 66, assigned 10 January 2015. [Official BIP (no DOI listed)](https://bips.dev/66/). Encoding reference for the P2PKH signature wrapper.
+- **Taproot comparison.** Pieter Wuille, Jonas Nick, Anthony Towns. Taproot: SegWit version 1 spending rules. BIP 341, assigned 19 January 2020. [Official BIP (no DOI listed)](https://bips.dev/341/). Reference for the existing disclosure comparison; the executable spend model remains legacy P2PKH.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI and BIP metadata. This bibliography does not change the model’s existing consensus scope or library-audit statements.
