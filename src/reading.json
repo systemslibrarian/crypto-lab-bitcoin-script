@@ -36,5 +36,21 @@
     "noDoiReason": "The official BIP header lists no DOI.",
     "linkLabel": "Official BIP (no DOI listed)",
     "note": "Reference for the existing disclosure comparison; the executable spend model remains legacy P2PKH."
+  },
+  {
+    "label": "RIPEMD-160 hash construction",
+    "citation": "Hans Dobbertin, Antoon Bosselaers, Bart Preneel. RIPEMD-160: A strengthened version of RIPEMD. Fast Software Encryption 1996, LNCS 1039, pp. 71–82, 1996.",
+    "doi": "10.1007/3-540-60865-6_44",
+    "catalogId": "CL23202",
+    "checkedUtc": "2026-12-22",
+    "note": "The original RIPEMD-160 construction paper identifies the second hash in HASH160: RIPEMD-160(SHA-256(public key)). It defines the hash component, while Bitcoin separately defines its use in P2PKH locking scripts."
+  },
+  {
+    "label": "EdDSA in the digital signature standard",
+    "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "catalogId": "CL11487",
+    "checkedUtc": "2026-12-22",
+    "note": "Normative ECDSA algorithm and signature-verification background for OP_CHECKSIG. Bitcoin’s secp256k1 parameters, transaction sighash and DER rules are separate; this reference does not claim that the Bitcoin curve or teaching app is FIPS approved."
   }
 ]

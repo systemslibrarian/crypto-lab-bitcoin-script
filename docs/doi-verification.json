@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21",
+  "checkedUtc": "2026-12-22T04:15:30.265412+00:00",
   "scope": "Bibliographic DOI and attribution checks for signing/hash references and official BIP headers. Cryptographic code, existing policy/consensus claims and rollout acceptance states unchanged.",
   "records": [
     {
@@ -32,6 +32,46 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.1007/3-540-60865-6_44",
+      "title": "RIPEMD-160: A strengthened version of RIPEMD",
+      "authors": [
+        "Hans Dobbertin",
+        "Antoon Bosselaers",
+        "Bart Preneel"
+      ],
+      "editors": [],
+      "year": 1996,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Hans Dobbertin, Antoon Bosselaers, Bart Preneel. RIPEMD-160: A strengthened version of RIPEMD. Fast Software Encryption 1996, LNCS 1039, pp. 71–82, 1996.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-60865-6_44",
+      "catalogId": "CL23202",
+      "checkedUtc": "2026-12-22T04:15:30.264460+00:00",
+      "crossrefDoi": "10.1007/3-540-60865-6_44",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-60865-6_44",
+      "editionNote": "Uses the original 1996 proceedings publication, rather than its 2005 online archive date.",
+      "catalogRowAtCheck": 48666,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.186-5",
+      "title": "Digital Signature Standard (DSS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "catalogId": "CL11487",
+      "checkedUtc": "2026-12-22T04:15:30.265330+00:00",
+      "crossrefDoi": "10.6028/nist.fips.186-5",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.186-5",
+      "errataSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "catalogRowAtCheck": 35053,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted."
     }
   ],
   "otherReferences": [
@@ -67,5 +107,44 @@
       "noDoiReason": "The official BIP header lists no DOI.",
       "editionNote": "Source for the existing explanatory comparison; no Taproot implementation added."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T04:15:30.265391+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC6979",
+        "catalogId": "CL21398",
+        "catalogRowAtCheck": 46198,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+        "selectionReason": "Reference for the deterministic nonce generation used by the signing library."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.180-4",
+        "catalogId": "CL18621",
+        "catalogRowAtCheck": 43654,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+        "selectionReason": "Defines the SHA-256 step in HASH160 and the double-SHA256 transaction digest."
+      },
+      {
+        "doi": "10.1007/3-540-60865-6_44",
+        "catalogId": "CL23202",
+        "catalogRowAtCheck": 48666,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+        "selectionReason": "The original RIPEMD-160 construction paper identifies the second hash in HASH160: RIPEMD-160(SHA-256(public key)). It defines the hash component, while Bitcoin separately defines its use in P2PKH locking scripts."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.186-5",
+        "catalogId": "CL11487",
+        "catalogRowAtCheck": 35053,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+        "selectionReason": "Normative ECDSA algorithm and signature-verification background for OP_CHECKSIG. Bitcoin’s secp256k1 parameters, transaction sighash and DER rules are separate; this reference does not claim that the Bitcoin curve or teaching app is FIPS approved."
+      }
+    ]
+  },
+  "enrichmentScope": "Original constructions, established proof foundations and normative component specifications for distributed VRF verification and legacy Bitcoin P2PKH interoperability. Bibliography only; no attack development, cryptanalytic curation or scientific acceptance changes."
 }
