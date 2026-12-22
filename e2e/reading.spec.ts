@@ -8,7 +8,7 @@ for (const width of [1280, 390, 320]) {
     const reading = page.locator('#further-reading');
     await expect(reading.getByRole('heading', { name: 'Further reading', exact: true })).toBeVisible();
     expect(await reading.evaluate(el => el.closest('main, details, [hidden]') === null)).toBe(true);
-    await expect(reading.getByRole('listitem')).toHaveCount(4);
+    await expect(reading.getByRole('listitem')).toHaveCount(6);
     const links = await reading.getByRole('link').evaluateAll(nodes => nodes.map(n => ({
       href: n.getAttribute('href'), text: n.textContent?.trim(),
     })));
@@ -17,6 +17,8 @@ for (const width of [1280, 390, 320]) {
       { href: 'https://doi.org/10.6028/NIST.FIPS.180-4', text: 'doi:10.6028/NIST.FIPS.180-4' },
       { href: 'https://bips.dev/66/', text: 'Official BIP (no DOI listed)' },
       { href: 'https://bips.dev/341/', text: 'Official BIP (no DOI listed)' },
+      { href: 'https://doi.org/10.1007/3-540-60865-6_44', text: 'doi:10.1007/3-540-60865-6_44' },
+      { href: 'https://doi.org/10.6028/NIST.FIPS.186-5', text: 'doi:10.6028/NIST.FIPS.186-5' },
     ]);
     const grids = page.locator('.playground-grid');
     expect(await grids.count()).toBeGreaterThan(0);
