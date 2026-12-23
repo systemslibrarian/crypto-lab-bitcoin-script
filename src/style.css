@@ -109,10 +109,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-#app {
+/* One content column: <main id="app"> (the hero, the exhibit strip and the exhibits),
+   then Further reading, Related demos and the verse, which sit outside <main> with the
+   same left and right edges. The hero's own margin and padding space the top, as in
+   the shared template. */
+.page-column {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding: 0 24px;
 }
 
 /* ---------- Accessibility utilities ---------- */
@@ -149,7 +153,7 @@ body {
 /* ---------- Hero ---------- */
 /* Accent/tint/text mapped to this lab's theme vars: --ink (text),
    --ink-soft (dim), --accent, --line (border). Passes axe AA in both themes. */
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--line-strong);}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--ink-strong);}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;color:var(--ink);}
@@ -214,8 +218,66 @@ body {
   }
 }
 
+/* ---------- Exhibit strip (the jump menu every lab shares) ---------- */
+/* --strip-line is the cell boundary: --line-control reaches 3:1 against the page
+   background (4.2:1), a cell (--panel, 3.6:1) and a hovered cell (3.2:1). Each cell
+   draws its own top and left line; the list draws the right and bottom edge. */
+.exhibit-strip { --strip-line: var(--line-control); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--ink-soft); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 /* ---------- Lab section frame ---------- */
 .lab-section {
+  /* A strip link lands the section just under the sticky top bar (about 64px). */
+  scroll-margin-top: 5rem;
   margin-bottom: 32px;
   padding: 24px 24px 22px;
   background-color: var(--panel);
@@ -406,24 +468,9 @@ pre {
   color: var(--ink-strong);
 }
 
-/* ---------- Footer (scripture — added by the Part D standardization pass) ---------- */
-.scripture-footer {
-  margin-top: 48px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  text-align: center;
-  color: var(--ink-soft);
-  font-style: italic;
-  font-size: 14px;
-}
-.scripture-footer cite {
-  font-style: normal;
-  color: var(--ink);
-}
-
 @media (max-width: 600px) {
-  #app {
-    padding: 22px 16px 48px;
+  .page-column {
+    padding: 0 16px;
   }
   .theme-toggle {
     top: 14px;
@@ -431,20 +478,41 @@ pre {
   }
 }
 
+/* ---------- The end of the page: Further reading, Related demos, the verse ---------- */
+/* The shared rules, mapped to this lab's variables (--border is --line, --surface is
+   --panel, --text-dim is --ink-soft). Text, links and the verse keep the lab's own
+   colours and type. */
 #further-reading,
-#further-reading * { box-sizing: border-box; }
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1080px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 10px;
   background: var(--panel);
   color: var(--ink);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; color: var(--ink-strong); }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; color: var(--ink-strong); }
+#further-reading > p { margin: 0 0 .85rem; color: var(--ink-soft); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--accent-3); }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-soft); text-align: center; font-style: italic; font-size: 14px; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

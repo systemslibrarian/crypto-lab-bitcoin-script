@@ -93,8 +93,8 @@ function hexField(label: string, hex: string): HTMLElement {
 // ===========================================================================
 // static informational sections
 // ===========================================================================
-function section(kicker: string, title: string): HTMLElement {
-  const sec = h('section', { class: 'lab-section' });
+function section(kicker: string, title: string, id: string): HTMLElement {
+  const sec = h('section', { class: 'lab-section', id });
   sec.append(h('div', { class: 'section-heading-row' }, h('h2', {}, title), h('span', { class: 'section-kicker' }, kicker)));
   return sec;
 }
@@ -135,7 +135,7 @@ function hero(): HTMLElement {
 }
 
 function whatIsSection(): HTMLElement {
-  const s = section('Foundations', 'What is Bitcoin Script?');
+  const s = section('Foundations', 'What is Bitcoin Script?', 'exhibit-3');
   s.append(
     h('p', {}, 'Bitcoin Script is a deliberately small, stack-based language with no loops — every script is guaranteed to terminate and its cost is predictable before it runs. That restraint is the security model: the network must agree, forever, on whether a script succeeds.'),
     h('div', { class: 'reuse-grid' },
@@ -148,7 +148,7 @@ function whatIsSection(): HTMLElement {
 }
 function patternsSection(): HTMLElement {
   const owner = makeKeyPair();
-  const s = section('Templates', 'Common script patterns');
+  const s = section('Templates', 'Common script patterns', 'exhibit-4');
   s.append(
     h('p', {}, 'A few standard templates cover almost all spending conditions. This lab runs the two classic ones; modern Taproot is summarized for context.'),
     h('div', { class: 'playground-grid' },
@@ -161,7 +161,7 @@ function patternsSection(): HTMLElement {
   return s;
 }
 function securitySection(): HTMLElement {
-  const s = section('Properties', 'Security properties & limitations');
+  const s = section('Properties', 'Security properties & limitations', 'exhibit-5');
   s.append(
     h('div', { class: 'reuse-grid' },
       miniCard('Predictable & bounded', 'No loops means validation always halts and its cost is known up front — no denial-of-service via runaway scripts.'),
@@ -173,7 +173,7 @@ function securitySection(): HTMLElement {
   return s;
 }
 function realWorldSection(): HTMLElement {
-  const s = section('In the wild', 'Where these scripts show up');
+  const s = section('In the wild', 'Where these scripts show up', 'exhibit-6');
   s.append(
     h('div', { class: 'reuse-grid' },
       miniCard('Multisig (m-of-n)', 'OP_CHECKMULTISIG (or aggregated Schnorr under Taproot) requires several signatures — shared custody and exchange cold storage.'),
@@ -652,7 +652,7 @@ function interactive(): HTMLElement {
   speedSel.addEventListener('change', () => { speed = Number(speedSel.value); if (timer !== undefined) { stopAuto(); startAuto(); } });
 
   // --- assemble ---
-  const labSection = section('Core', 'Lock, sign, and verify');
+  const labSection = section('Core', 'Lock, sign, and verify', 'exhibit-1');
   labSection.append(
     h('p', {}, 'A coin is locked to the owner’s pubKeyHash. Choose how the spend is attempted, open the inspectors to see the real bytes, then run the script. Most attempts fail — and each failure teaches something.'),
     keyPanel,
@@ -661,7 +661,7 @@ function interactive(): HTMLElement {
     h('div', { class: 'playground-grid' }, txPanel, scriptPanel),
     inspectors,
   );
-  const execSection = section('Execution', 'Run the script on the stack');
+  const execSection = section('Execution', 'Run the script on the stack', 'exhibit-2');
   execSection.append(
     h('p', {}, 'Bitcoin runs scriptSig then scriptPubKey on one shared stack (‖ marks the seam). Step forward and back, scrub the timeline, or click a token to jump — and watch each opcode consume and produce stack items.'),
     tokenStrip,
@@ -693,17 +693,61 @@ function serializeSegments(segs: { bytes: Uint8Array }[]): Uint8Array {
 }
 
 // ===========================================================================
+// the exhibit strip: the jump menu every lab shares
+// ===========================================================================
+// One numbered link per section, in page order, named by the section's own
+// heading. The number is aria-hidden, so a screen reader names each link by its
+// title alone. Each section clears the sticky top bar with scroll-margin-top.
+function exhibitStrip(sections: HTMLElement[]): HTMLElement {
+  const list = h('ol', { role: 'list' });
+  sections.forEach((sec, i) => {
+    const title = sec.querySelector('h2')?.textContent ?? '';
+    list.append(h('li', {},
+      h('a', { class: 'exhibit-strip-item', href: `#${sec.id}` },
+        h('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')),
+        ` ${title}`,
+      ),
+    ));
+  });
+  return h('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' }, list);
+}
+
+// The link of the section being read carries aria-current="true": the last
+// section whose top has passed the line just under the sticky top bar.
+function trackCurrentExhibit(strip: HTMLElement): void {
+  const links = Array.from(strip.querySelectorAll<HTMLAnchorElement>('a.exhibit-strip-item'));
+  const update = (): void => {
+    const bar = document.querySelector('.cl-topbar');
+    const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 24;
+    let current: HTMLAnchorElement | null = null;
+    for (const link of links) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target && target.getBoundingClientRect().top <= line) current = link;
+    }
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  // Browsers fire scroll at most once per frame, so update needs no throttle.
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+// ===========================================================================
 // public mount
 // ===========================================================================
 export function mountApp(root: HTMLElement): void {
   liveSink = h('div', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
+  const exhibits = [interactive(), whatIsSection(), patternsSection(), securitySection(), realWorldSection()];
+  const sections = exhibits.flatMap((el) => (el.matches('.lab-section') ? [el] : Array.from(el.querySelectorAll<HTMLElement>('.lab-section'))));
+  const strip = exhibitStrip(sections);
   root.replaceChildren(
     hero(),
-    interactive(),
-    whatIsSection(),
-    patternsSection(),
-    securitySection(),
-    realWorldSection(),
+    strip,
+    ...exhibits,
     liveSink,
   );
+  trackCurrentExhibit(strip);
 }
