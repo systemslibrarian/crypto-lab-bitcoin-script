@@ -13,7 +13,7 @@
     "doi": "10.1007/978-3-030-32101-7_1",
     "catalogId": "CL277",
     "checkedUtc": "2026-12-23",
-    "note": "Recovers private keys with lattice attacks from ECDSA signatures on the Bitcoin blockchain and in other systems whose nonces were biased or too short; every scriptSig publishes such a signature, which is why its nonce must be generated well, as RFC 6979 does deterministically."
+    "note": "Applies lattice attacks to ECDSA signatures found in cryptocurrencies, Bitcoin among them, and recovers the private keys of signers whose nonces were biased; the Forged signature scenario assumes the attacker lacks the private key, and a weak nonce in a published scriptSig signature can give it away."
   },
   {
     "label": "SHA-256",
@@ -40,7 +40,7 @@
     "doi": "10.1007/978-3-319-11212-1_18",
     "catalogId": "CL31551",
     "checkedUtc": "2026-12-23",
-    "note": "Shows how a node relaying a transaction can change the encoding of its signature, and with it the transaction ID, without invalidating the signature, and measures the malleability attacks seen in February 2014; the background to the High-S and Malformed DER scenarios."
+    "note": "Explains transaction malleability, where anyone relaying a transaction can alter its signature’s encoding, and with it the transaction ID, without invalidating the signature, and uses Bitcoin network traces to assess MtGox’s claim that such attacks caused its closure; the low-S rule in the High-S scenario exists to limit this malleability."
   },
   {
     "label": "Taproot comparison",

@@ -203,14 +203,14 @@
         "catalogId": "CL277",
         "checkedUtc": "2026-12-23",
         "identityStatus": "Title, year and first author match the Master Catalog row, which lists the IACR ePrint version (2019/023) without a DOI; the DOI is the published proceedings version, checked at OpenAlex on 2026-12-23.",
-        "selectionReason": "Attack paper: lattice recovery of private keys from Bitcoin ECDSA signatures with biased or short nonces, next to the RFC 6979 entry."
+        "selectionReason": "Attack paper: lattice attacks recover private keys from cryptocurrency ECDSA signatures with biased nonces, the break behind the Forged signature scenario’s assumption that the attacker lacks the key; placed next to the RFC 6979 entry."
       },
       {
         "doi": "10.1007/978-3-319-11212-1_18",
         "catalogId": "CL31551",
         "checkedUtc": "2026-12-23",
         "identityStatus": "Title, year and first author match the Master Catalog row, which lists the arXiv version without a DOI; the DOI is the published proceedings version, checked at OpenAlex on 2026-12-23.",
-        "selectionReason": "Attack paper: transaction malleability through signature encoding, behind the High-S and Malformed DER scenarios."
+        "selectionReason": "Attack paper: transaction malleability through signature encoding, assessed against MtGox’s explanation of its closure; the malleability that the High-S scenario’s low-S rule limits."
       },
       {
         "doi": "10.1007/978-3-319-89722-6_9",
