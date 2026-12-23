@@ -51,31 +51,40 @@ No environment variables, no API keys, no servers — everything runs client-sid
 
 For browser verification, run `npx playwright install chromium`, then `npm run test:browser` and `npm run test:a11y`. The smoke suite uses installed Windows Edge when available and the installed Playwright Chromium on other systems. `CRYPTO_LAB_BROWSER_PATH` can select an existing browser executable for verification; it is not required by the application. Both browser suites gate the Pages deployment.
 
-## Related Demos
+## Further reading
 
-- [crypto-lab-bitcoin-wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/) — keys → P2PKH/P2WPKH addresses, BIP-39 mnemonics, and BIP-32 HD derivation: where the keys this script checks come from.
-- [crypto-lab-ecdsa-forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — secp256k1 ECDSA signing, RFC-6979 nonces, and nonce-reuse key recovery up close.
-- [crypto-lab-ec-point-arithmetic](https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/) — point addition and scalar multiplication, the group law under the curve.
-- [crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — the hash families (SHA-256, RIPEMD-160) behind HASH160 and the sighash.
-- [crypto-lab-ed25519-forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) — a different signature scheme, for contrast with ECDSA.
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Deterministic ECDSA signing.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). Reference for the deterministic nonce generation used by the signing library.
+- **Lattice attacks on weak ECDSA nonces.** Joachim Breitner, Nadia Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security 2019, Springer, pp. 3–20, 2019. [doi:10.1007/978-3-030-32101-7_1](https://doi.org/10.1007/978-3-030-32101-7_1). Recovers private keys with lattice attacks from ECDSA signatures on the Bitcoin blockchain and in other systems whose nonces were biased or too short; every scriptSig publishes such a signature, which is why its nonce must be generated well, as RFC 6979 does deterministically.
+- **SHA-256.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines the SHA-256 step in HASH160 and the double-SHA256 transaction digest.
+- **Strict DER encoding.** Pieter Wuille. Strict DER signatures. BIP 66, assigned 10 January 2015. [Official BIP (no DOI listed)](https://bips.dev/66/). Encoding reference for the P2PKH signature wrapper.
+- **Transaction malleability attacks.** Christian Decker, Roger Wattenhofer. Bitcoin Transaction Malleability and MtGox. Computer Security – ESORICS 2014, Springer, pp. 313–326, 2014. [doi:10.1007/978-3-319-11212-1_18](https://doi.org/10.1007/978-3-319-11212-1_18). Shows how a node relaying a transaction can change the encoding of its signature, and with it the transaction ID, without invalidating the signature, and measures the malleability attacks seen in February 2014; the background to the High-S and Malformed DER scenarios.
+- **Taproot comparison.** Pieter Wuille, Jonas Nick, Anthony Towns. Taproot: SegWit version 1 spending rules. BIP 341, assigned 19 January 2020. [Official BIP (no DOI listed)](https://bips.dev/341/). Reference for the existing disclosure comparison; the executable spend model remains legacy P2PKH.
+- **RIPEMD-160 hash construction.** Hans Dobbertin, Antoon Bosselaers, Bart Preneel. RIPEMD-160: A strengthened version of RIPEMD. Fast Software Encryption 1996, LNCS 1039, pp. 71–82, 1996. [doi:10.1007/3-540-60865-6_44](https://doi.org/10.1007/3-540-60865-6_44). The original RIPEMD-160 construction paper identifies the second hash in HASH160: RIPEMD-160(SHA-256(public key)). It defines the hash component, while Bitcoin separately defines its use in P2PKH locking scripts.
+- **ECDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Normative ECDSA algorithm and signature-verification background for OP_CHECKSIG. Bitcoin’s secp256k1 parameters, transaction sighash and DER rules are separate; this reference does not claim that the Bitcoin curve or teaching app is FIPS approved.
+- **Survey of Bitcoin smart contracts.** Nicola Atzei, Massimo Bartoletti, Tiziana Cimoli, Stefano Lande, Roberto Zunino. SoK: Unraveling Bitcoin Smart Contracts. Principles of Security and Trust (POST 2018), Springer, pp. 217–242, 2018. [doi:10.1007/978-3-319-89722-6_9](https://doi.org/10.1007/978-3-319-89722-6_9). Surveys the smart contracts proposed for Bitcoin, built from transactions and their scripts, in one formal notation that exposes subtleties in their informal descriptions; read it after the multisig, timelock and HTLC examples in Where these scripts show up.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI and BIP metadata. This bibliography does not change the model’s existing consensus scope or library-audit statements.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/)
+- [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/)
+- [Point Arithmetic](https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/)
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-## Further reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-- **Deterministic ECDSA signing.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). Reference for the deterministic nonce generation used by the signing library.
-- **SHA-256.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines the SHA-256 step in HASH160 and the double-SHA256 transaction digest.
-- **Strict DER encoding.** Pieter Wuille. Strict DER signatures. BIP 66, assigned 10 January 2015. [Official BIP (no DOI listed)](https://bips.dev/66/). Encoding reference for the P2PKH signature wrapper.
-- **Taproot comparison.** Pieter Wuille, Jonas Nick, Anthony Towns. Taproot: SegWit version 1 spending rules. BIP 341, assigned 19 January 2020. [Official BIP (no DOI listed)](https://bips.dev/341/). Reference for the existing disclosure comparison; the executable spend model remains legacy P2PKH.
-- **RIPEMD-160 hash construction.** Hans Dobbertin, Antoon Bosselaers, Bart Preneel. RIPEMD-160: A strengthened version of RIPEMD. Fast Software Encryption 1996, LNCS 1039, pp. 71–82, 1996. [doi:10.1007/3-540-60865-6_44](https://doi.org/10.1007/3-540-60865-6_44). The original RIPEMD-160 construction paper identifies the second hash in HASH160: RIPEMD-160(SHA-256(public key)). It defines the hash component, while Bitcoin separately defines its use in P2PKH locking scripts.
-- **EdDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Normative ECDSA algorithm and signature-verification background for OP_CHECKSIG. Bitcoin’s secp256k1 parameters, transaction sighash and DER rules are separate; this reference does not claim that the Bitcoin curve or teaching app is FIPS approved.
-
-<!-- END GENERATED FURTHER READING -->
-
-The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI and BIP metadata. This bibliography does not change the model’s existing consensus scope or library-audit statements.

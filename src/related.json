@@ -1,0 +1,7 @@
+[
+  { "id": "bitcoin-wallet", "title": "Bitcoin Wallet" },
+  { "id": "ecdsa-forge", "title": "ECDSA Forge" },
+  { "id": "ec-point-arithmetic", "title": "Point Arithmetic" },
+  { "id": "hash-zoo", "title": "Hash Zoo" },
+  { "id": "ed25519-forge", "title": "Ed25519 Forge" }
+]

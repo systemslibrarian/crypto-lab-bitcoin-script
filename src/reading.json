@@ -8,6 +8,14 @@
     "note": "Reference for the deterministic nonce generation used by the signing library."
   },
   {
+    "label": "Lattice attacks on weak ECDSA nonces",
+    "citation": "Joachim Breitner, Nadia Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security 2019, Springer, pp. 3–20, 2019.",
+    "doi": "10.1007/978-3-030-32101-7_1",
+    "catalogId": "CL277",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers private keys with lattice attacks from ECDSA signatures on the Bitcoin blockchain and in other systems whose nonces were biased or too short; every scriptSig publishes such a signature, which is why its nonce must be generated well, as RFC 6979 does deterministically."
+  },
+  {
     "label": "SHA-256",
     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
     "doi": "10.6028/NIST.FIPS.180-4",
@@ -25,6 +33,14 @@
     "noDoiReason": "The official BIP header lists no DOI.",
     "linkLabel": "Official BIP (no DOI listed)",
     "note": "Encoding reference for the P2PKH signature wrapper."
+  },
+  {
+    "label": "Transaction malleability attacks",
+    "citation": "Christian Decker, Roger Wattenhofer. Bitcoin Transaction Malleability and MtGox. Computer Security – ESORICS 2014, Springer, pp. 313–326, 2014.",
+    "doi": "10.1007/978-3-319-11212-1_18",
+    "catalogId": "CL31551",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows how a node relaying a transaction can change the encoding of its signature, and with it the transaction ID, without invalidating the signature, and measures the malleability attacks seen in February 2014; the background to the High-S and Malformed DER scenarios."
   },
   {
     "label": "Taproot comparison",
@@ -46,11 +62,19 @@
     "note": "The original RIPEMD-160 construction paper identifies the second hash in HASH160: RIPEMD-160(SHA-256(public key)). It defines the hash component, while Bitcoin separately defines its use in P2PKH locking scripts."
   },
   {
-    "label": "EdDSA in the digital signature standard",
+    "label": "ECDSA in the digital signature standard",
     "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
     "doi": "10.6028/NIST.FIPS.186-5",
     "catalogId": "CL11487",
     "checkedUtc": "2026-12-22",
     "note": "Normative ECDSA algorithm and signature-verification background for OP_CHECKSIG. Bitcoin’s secp256k1 parameters, transaction sighash and DER rules are separate; this reference does not claim that the Bitcoin curve or teaching app is FIPS approved."
+  },
+  {
+    "label": "Survey of Bitcoin smart contracts",
+    "citation": "Nicola Atzei, Massimo Bartoletti, Tiziana Cimoli, Stefano Lande, Roberto Zunino. SoK: Unraveling Bitcoin Smart Contracts. Principles of Security and Trust (POST 2018), Springer, pp. 217–242, 2018.",
+    "doi": "10.1007/978-3-319-89722-6_9",
+    "catalogId": "EP2018-0192",
+    "checkedUtc": "2026-12-23",
+    "note": "Surveys the smart contracts proposed for Bitcoin, built from transactions and their scripts, in one formal notation that exposes subtleties in their informal descriptions; read it after the multisig, timelock and HTLC examples in Where these scripts show up."
   }
 ]

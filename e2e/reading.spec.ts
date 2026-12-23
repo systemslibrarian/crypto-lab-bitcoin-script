@@ -8,17 +8,20 @@ for (const width of [1280, 390, 320]) {
     const reading = page.locator('#further-reading');
     await expect(reading.getByRole('heading', { name: 'Further reading', exact: true })).toBeVisible();
     expect(await reading.evaluate(el => el.closest('main, details, [hidden]') === null)).toBe(true);
-    await expect(reading.getByRole('listitem')).toHaveCount(6);
+    await expect(reading.getByRole('listitem')).toHaveCount(9);
     const links = await reading.getByRole('link').evaluateAll(nodes => nodes.map(n => ({
       href: n.getAttribute('href'), text: n.textContent?.trim(),
     })));
     expect(links).toEqual([
       { href: 'https://doi.org/10.17487/RFC6979', text: 'doi:10.17487/RFC6979' },
+      { href: 'https://doi.org/10.1007/978-3-030-32101-7_1', text: 'doi:10.1007/978-3-030-32101-7_1' },
       { href: 'https://doi.org/10.6028/NIST.FIPS.180-4', text: 'doi:10.6028/NIST.FIPS.180-4' },
       { href: 'https://bips.dev/66/', text: 'Official BIP (no DOI listed)' },
+      { href: 'https://doi.org/10.1007/978-3-319-11212-1_18', text: 'doi:10.1007/978-3-319-11212-1_18' },
       { href: 'https://bips.dev/341/', text: 'Official BIP (no DOI listed)' },
       { href: 'https://doi.org/10.1007/3-540-60865-6_44', text: 'doi:10.1007/3-540-60865-6_44' },
       { href: 'https://doi.org/10.6028/NIST.FIPS.186-5', text: 'doi:10.6028/NIST.FIPS.186-5' },
+      { href: 'https://doi.org/10.1007/978-3-319-89722-6_9', text: 'doi:10.1007/978-3-319-89722-6_9' },
     ]);
     const grids = page.locator('.playground-grid');
     expect(await grids.count()).toBeGreaterThan(0);

@@ -72,6 +72,60 @@
       "errataSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
       "catalogRowAtCheck": 35053,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted."
+    },
+    {
+      "doi": "10.1007/978-3-030-32101-7_1",
+      "title": "Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies",
+      "authors": [
+        "Joachim Breitner",
+        "Nadia Heninger"
+      ],
+      "year": 2019,
+      "venue": "Financial Cryptography and Data Security (FC 2019)",
+      "publisher": "Springer",
+      "pages": "3–20",
+      "citation": "Joachim Breitner, Nadia Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security 2019, Springer, pp. 3–20, 2019.",
+      "catalogId": "CL277",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-32101-7_1",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row, which lists the IACR ePrint version (2019/023) without a DOI; the DOI is the published proceedings version, checked at OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1007/978-3-319-11212-1_18",
+      "title": "Bitcoin Transaction Malleability and MtGox",
+      "authors": [
+        "Christian Decker",
+        "Roger Wattenhofer"
+      ],
+      "year": 2014,
+      "venue": "Computer Security – ESORICS 2014",
+      "publisher": "Springer",
+      "pages": "313–326",
+      "citation": "Christian Decker, Roger Wattenhofer. Bitcoin Transaction Malleability and MtGox. Computer Security – ESORICS 2014, Springer, pp. 313–326, 2014.",
+      "catalogId": "CL31551",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-11212-1_18",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row, which lists the arXiv version without a DOI; the DOI is the published proceedings version, checked at OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1007/978-3-319-89722-6_9",
+      "title": "SoK: Unraveling Bitcoin Smart Contracts",
+      "authors": [
+        "Nicola Atzei",
+        "Massimo Bartoletti",
+        "Tiziana Cimoli",
+        "Stefano Lande",
+        "Roberto Zunino"
+      ],
+      "year": 2018,
+      "venue": "Principles of Security and Trust (POST 2018)",
+      "publisher": "Springer",
+      "pages": "217–242",
+      "citation": "Nicola Atzei, Massimo Bartoletti, Tiziana Cimoli, Stefano Lande, Roberto Zunino. SoK: Unraveling Bitcoin Smart Contracts. Principles of Security and Trust (POST 2018), Springer, pp. 217–242, 2018.",
+      "catalogId": "EP2018-0192",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-89722-6_9",
+      "catalogIdentityStatus": "Title, year, first author and DOI match the Master Catalog row; checked at OpenAlex on 2026-12-23."
     }
   ],
   "otherReferences": [
@@ -143,8 +197,30 @@
         "catalogReviewStatusAtCheck": "Not reviewed",
         "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
         "selectionReason": "Normative ECDSA algorithm and signature-verification background for OP_CHECKSIG. Bitcoin’s secp256k1 parameters, transaction sighash and DER rules are separate; this reference does not claim that the Bitcoin curve or teaching app is FIPS approved."
+      },
+      {
+        "doi": "10.1007/978-3-030-32101-7_1",
+        "catalogId": "CL277",
+        "checkedUtc": "2026-12-23",
+        "identityStatus": "Title, year and first author match the Master Catalog row, which lists the IACR ePrint version (2019/023) without a DOI; the DOI is the published proceedings version, checked at OpenAlex on 2026-12-23.",
+        "selectionReason": "Attack paper: lattice recovery of private keys from Bitcoin ECDSA signatures with biased or short nonces, next to the RFC 6979 entry."
+      },
+      {
+        "doi": "10.1007/978-3-319-11212-1_18",
+        "catalogId": "CL31551",
+        "checkedUtc": "2026-12-23",
+        "identityStatus": "Title, year and first author match the Master Catalog row, which lists the arXiv version without a DOI; the DOI is the published proceedings version, checked at OpenAlex on 2026-12-23.",
+        "selectionReason": "Attack paper: transaction malleability through signature encoding, behind the High-S and Malformed DER scenarios."
+      },
+      {
+        "doi": "10.1007/978-3-319-89722-6_9",
+        "catalogId": "EP2018-0192",
+        "checkedUtc": "2026-12-23",
+        "identityStatus": "Title, year, first author and DOI match the Master Catalog row; checked at OpenAlex on 2026-12-23.",
+        "selectionReason": "Survey of the contracts built from Bitcoin transactions and scripts, following the multisig, timelock and HTLC examples."
       }
     ]
   },
-  "enrichmentScope": "Original constructions, established proof foundations and normative component specifications for distributed VRF verification and legacy Bitcoin P2PKH interoperability. Bibliography only; no attack development, cryptanalytic curation or scientific acceptance changes."
+  "enrichmentScope": "Original constructions, established proof foundations and normative component specifications for distributed VRF verification and legacy Bitcoin P2PKH interoperability. Bibliography only; no attack development, cryptanalytic curation or scientific acceptance changes.",
+  "researchPapersScope": "2026-12-23: added two published attack papers (transaction malleability; lattice attacks on weak ECDSA nonces) and one survey to Further reading. Metadata from OpenAlex; bibliography only, the lab's code and claims are unchanged."
 }
