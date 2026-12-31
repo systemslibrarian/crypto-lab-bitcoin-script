@@ -170,21 +170,30 @@ export function rsToDER(r: Uint8Array, s: Uint8Array): Uint8Array {
   const body = concat(derInt(r), derInt(s));
   return concat(Uint8Array.of(0x30, body.length), body);
 }
+/** BIP-66 strict DER, applied to the DER part alone (IsValidSignatureEncoding
+ *  minus the trailing hash-type byte, so 8 to 72 bytes): one SEQUENCE of two
+ *  INTEGERs with exact lengths, each non-empty, non-negative and minimal (no
+ *  leading 0x00 unless the next byte has its high bit set). */
 export function derToRS(der: Uint8Array): { r: bigint; s: bigint } {
+  if (der.length < 8) throw new Error('bad DER: too short');
+  if (der.length > 72) throw new Error('bad DER: too long');
   if (der[0] !== 0x30) throw new Error('bad DER: no sequence');
   if (der[1] !== der.length - 2) throw new Error('bad DER: length mismatch');
-  let p = 2;
-  if (der[p] !== 0x02) throw new Error('bad DER: r not an integer');
-  p++;
-  const rlen = der[p++];
-  const r = der.slice(p, p + rlen);
-  p += rlen;
-  if (der[p] !== 0x02) throw new Error('bad DER: s not an integer');
-  p++;
-  const slen = der[p++];
-  const s = der.slice(p, p + slen);
-  if (p + slen !== der.length) throw new Error('bad DER: trailing bytes');
-  const toBig = (x: Uint8Array) => (x.length ? BigInt('0x' + bytesToHex(x)) : 0n);
+  if (der[2] !== 0x02) throw new Error('bad DER: r not an integer');
+  const rlen = der[3];
+  if (5 + rlen >= der.length) throw new Error('bad DER: r overruns the sequence');
+  const slen = der[5 + rlen];
+  if (rlen + slen + 6 !== der.length) throw new Error('bad DER: trailing bytes');
+  if (rlen === 0) throw new Error('bad DER: empty r');
+  if (der[4] & 0x80) throw new Error('bad DER: negative r');
+  if (rlen > 1 && der[4] === 0x00 && !(der[5] & 0x80)) throw new Error('bad DER: r has an unnecessary leading zero');
+  if (der[4 + rlen] !== 0x02) throw new Error('bad DER: s not an integer');
+  if (slen === 0) throw new Error('bad DER: empty s');
+  if (der[rlen + 6] & 0x80) throw new Error('bad DER: negative s');
+  if (slen > 1 && der[rlen + 6] === 0x00 && !(der[rlen + 7] & 0x80)) throw new Error('bad DER: s has an unnecessary leading zero');
+  const r = der.slice(4, 4 + rlen);
+  const s = der.slice(6 + rlen, 6 + rlen + slen);
+  const toBig = (x: Uint8Array) => BigInt('0x' + bytesToHex(x));
   return { r: toBig(r), s: toBig(s) };
 }
 
@@ -322,7 +331,8 @@ export function signSighashHighS(sighash: Uint8Array, priv: Uint8Array): Uint8Ar
 
 /** OP_CHECKSIG's predicate: does `sigWithType` (DER||hashType) verify `pub`
  *  against `sighash`? Malformed/out-of-range/forged signatures fail closed
- *  rather than throwing. `lowS` defaults to true to model Bitcoin Core's
+ *  rather than throwing, and so does any hash-type byte other than
+ *  SIGHASH_ALL, the only digest this model computes. `lowS` defaults to true to model Bitcoin Core's
  *  standard relay policy; pass false to see whether a high-S legacy signature
  *  is otherwise mathematically and consensus valid. */
 export function checkSig(
@@ -331,7 +341,10 @@ export function checkSig(
   sighash: Uint8Array,
   lowS = true,
 ): boolean {
-  if (sigWithType.length < 9) return false;
+  if (sigWithType.length < 9 || sigWithType.length > 73) return false;
+  // This model computes only the legacy SIGHASH_ALL digest, so any other
+  // hash-type byte names a preimage it did not hash: fail closed.
+  if (sigWithType[sigWithType.length - 1] !== SIGHASH_ALL) return false;
   try {
     const der = sigWithType.slice(0, sigWithType.length - 1); // drop hash-type byte
     const { r, s } = derToRS(der);

@@ -100,6 +100,56 @@ describe('sign / checkSig predicate', () => {
   });
 });
 
+describe('OP_CHECKSIG enforces the hash-type byte and BIP-66 strict DER', () => {
+  const kp = makeKeyPair();
+  const sighash = new Uint8Array(32).fill(5);
+  const sig = signSighash(sighash, kp.priv);
+  const der = sig.slice(0, sig.length - 1);
+  const withType = (d: Uint8Array, t = 0x01) => Uint8Array.of(...d, t);
+  // Rebuild a DER sequence from raw INTEGER contents, with no minimality fix-ups.
+  const rawDer = (r: number[], s: number[]) =>
+    Uint8Array.of(0x30, r.length + s.length + 4, 0x02, r.length, ...r, 0x02, s.length, ...s);
+  const { r, s } = derToRS(der);
+  const be = (x: bigint) => Array.from(hexToBytes(x.toString(16).padStart(64, '0')));
+  const strip = (b: number[]) => { let i = 0; while (i < b.length - 1 && b[i] === 0 && !(b[i + 1] & 0x80)) i++; return b.slice(i); };
+  const rMin = (() => { const b = strip(be(r)); return b[0] & 0x80 ? [0, ...b] : b; })();
+  const sMin = (() => { const b = strip(be(s)); return b[0] & 0x80 ? [0, ...b] : b; })();
+
+  it('the SIGHASH_ALL original verifies and its minimal DER parses', () => {
+    expect(checkSig(sig, kp.pub, sighash)).toBe(true);
+    expect(checkSig(withType(rawDer(rMin, sMin)), kp.pub, sighash)).toBe(true);
+  });
+
+  it('relabelling the same signature with any other hash type fails', () => {
+    for (const t of [0x00, 0x02, 0x03, 0x81, 0x82, 0x83, 0xff]) {
+      expect(checkSig(withType(der, t), kp.pub, sighash), `hash type 0x${t.toString(16)}`).toBe(false);
+    }
+  });
+
+  it('a full P2PK script with a relabelled hash type fails', () => {
+    const relabelled = withType(der, 0x02);
+    expect(execute(p2pkScriptSig(relabelled), p2pkScriptPubKey(kp.pub), { sighash }).success).toBe(false);
+  });
+
+  it('an unnecessary leading zero in R or in S is rejected', () => {
+    expect(() => derToRS(rawDer([0, ...rMin], sMin))).toThrow(/r has an unnecessary leading zero|negative/);
+    expect(checkSig(withType(rawDer([0, ...rMin], sMin)), kp.pub, sighash)).toBe(false);
+    expect(checkSig(withType(rawDer(rMin, [0, ...sMin])), kp.pub, sighash)).toBe(false);
+  });
+
+  it('a negative R or S (high bit set, no 0x00 pad) is rejected', () => {
+    expect(() => derToRS(rawDer([0x80, 1], [1]))).toThrow(/negative r/);
+    expect(() => derToRS(rawDer([1], [0x80, 1]))).toThrow(/negative s/);
+  });
+
+  it('empty integers, overlong signatures and inconsistent lengths are rejected', () => {
+    expect(() => derToRS(Uint8Array.of(0x30, 0x06, 0x02, 0x00, 0x02, 0x02, 0x01, 0x01))).toThrow(/empty r/);
+    expect(() => derToRS(Uint8Array.of(0x30, 0x06, 0x02, 0x01, 0x01, 0x02, 0x00, 0x00))).toThrow();
+    expect(checkSig(Uint8Array.of(...sig, 0x00), kp.pub, sighash)).toBe(false);
+    expect(checkSig(new Uint8Array(74), kp.pub, sighash)).toBe(false);
+  });
+});
+
 describe('P2PK executes end to end', () => {
   it('accepts a valid P2PK spend', () => {
     const kp = makeKeyPair();
